@@ -1,0 +1,6 @@
+{
+  "name": "Runner's Rebate",
+  "description": "A high-speed bulk refund processor for cancelled athletic events, featuring CSV imports and a 5K race-themed interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
