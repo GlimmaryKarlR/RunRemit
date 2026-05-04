@@ -122,40 +122,42 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen bg-dark-bg text-white overflow-hidden font-sans">
-      {/* Sidebar */}
-      <aside className="w-[340px] h-full p-8 flex flex-col justify-between border-r border-white/10 shrink-0 bg-dark-bg/50 backdrop-blur-sm relative z-20">
+    <div className="flex flex-col lg:flex-row min-h-screen bg-dark-bg text-white font-sans overflow-x-hidden">
+      {/* Sidebar - Stacks on Mobile, Side panel on Desktop */}
+      <aside className="w-full lg:w-[340px] p-6 lg:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 shrink-0 bg-dark-bg/80 lg:bg-dark-bg/50 backdrop-blur-md relative z-30">
         <div>
-          <div className="mb-12">
-            <h1 className="text-3xl font-black italic tracking-tighter text-neon leading-none">
-              RECLAIM<br/>RUNNER
-            </h1>
-            <p className="text-[10px] opacity-50 uppercase tracking-[0.2em] mt-3">Bulk Refund Protocol v1.02</p>
+          <div className="mb-8 lg:mb-12 flex justify-between items-start lg:block">
+            <div>
+              <h1 className="text-2xl lg:text-3xl font-black italic tracking-tighter text-neon leading-none">
+                RECLAIM<br/>RUNNER
+              </h1>
+              <p className="text-[10px] opacity-50 uppercase tracking-[0.2em] mt-3">Bulk Refund Protocol v1.02</p>
+            </div>
           </div>
 
-          <div className="space-y-6">
-            <div className="bg-card-bg border-l-4 border-neon p-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 lg:space-y-6 mb-8 lg:mb-0">
+            <div className="bg-card-bg border-l-4 border-neon p-4 lg:p-5">
               <span className="text-[10px] uppercase opacity-50 tracking-widest block mb-1">Total Stake</span>
-              <div className="text-2xl font-bold font-mono">
+              <div className="text-xl lg:text-2xl font-bold font-mono">
                 {participants[0]?.currency || '$'}{summary.totalAmount.toLocaleString()}
               </div>
             </div>
             
-            <div className="bg-card-bg border-l-4 border-neon p-5">
+            <div className="bg-card-bg border-l-4 border-neon p-4 lg:p-5">
               <span className="text-[10px] uppercase opacity-50 tracking-widest block mb-1">Runners Identified</span>
-              <div className="text-2xl font-bold font-mono">{summary.totalParticipants}</div>
+              <div className="text-xl lg:text-2xl font-bold font-mono">{summary.totalParticipants}</div>
             </div>
 
-            <div className="bg-card-bg border-l-4 border-neon p-5">
+            <div className="bg-card-bg border-l-4 border-neon p-4 lg:p-5">
               <span className="text-[10px] uppercase opacity-50 tracking-widest block mb-1">Recovered Funds</span>
-              <div className="text-2xl font-bold font-mono text-neon">
+              <div className="text-xl lg:text-2xl font-bold font-mono text-neon">
                 {participants[0]?.currency || '$'}{summary.recoveredAmount.toLocaleString()}
               </div>
             </div>
           </div>
         </div>
 
-        <div className="p-4 border border-neon/30 rounded-lg text-center bg-neon/5">
+        <div className="hidden lg:block p-4 border border-neon/30 rounded-lg text-center bg-neon/5">
           <span className="text-[10px] uppercase tracking-[0.2em] block mb-3 font-bold">Secure Link Established</span>
           <div className="flex justify-center gap-1.5 px-4">
             <div className="h-1 flex-1 bg-neon shadow-[0_0_8px_rgba(193,255,0,0.5)]"></div>
@@ -166,14 +168,14 @@ export default function App() {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 relative overflow-hidden flex flex-col">
+      <main className="flex-1 relative flex flex-col lg:h-screen overflow-hidden">
         {/* Background Decorative Elements */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <div className="big-text text-neon opacity-5 absolute top-10 left-10 -z-10 select-none">
+          <div className="big-text text-neon opacity-[0.03] absolute top-10 left-10 -z-10 select-none hidden lg:block">
             REFUND
           </div>
           {/* Lane Lines */}
-          <div className="absolute inset-0 flex flex-col justify-around py-20">
+          <div className="absolute inset-0 flex flex-col justify-around py-20 opacity-50 lg:opacity-100">
             {Array.from({ length: 12 }).map((_, i) => (
               <div key={i} className="lane-line h-px w-full" />
             ))}
@@ -181,17 +183,17 @@ export default function App() {
         </div>
 
         {/* Content Overlay */}
-        <div className="relative z-10 flex-1 flex flex-col p-10 overflow-hidden">
+        <div className="relative z-10 flex-1 flex flex-col p-6 lg:p-10 overflow-hidden lg:h-full">
           {/* Header Section */}
-          <div className="flex justify-between items-start mb-12">
-            <div>
-              <h2 className="text-6xl font-black uppercase italic leading-none tracking-tighter">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-6 lg:mb-12 mb-8">
+            <div className="max-w-md">
+              <h2 className="text-4xl lg:text-6xl font-black uppercase italic leading-none tracking-tighter">
                 The Finish Line<br/>
                 <span className="text-neon">Is Just The Start</span>
               </h2>
             </div>
             
-            <div className="flex items-center gap-4 bg-white/5 p-2 pr-4 rounded-full border border-white/10">
+            <div className="flex items-center gap-4 bg-white/5 p-2 pr-4 rounded-full border border-white/10 shrink-0 self-end sm:self-auto">
               <span className="text-[10px] uppercase tracking-widest pl-3 font-bold opacity-70">Admin Mode: Active</span>
               <div className="w-10 h-5 bg-black/40 rounded-full flex items-center p-1 border border-white/20">
                 <motion.div 
@@ -202,13 +204,13 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 flex-1 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 flex-1 overflow-hidden">
             {/* Left Column: Actions & Progress */}
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6 lg:gap-8 h-full lg:overflow-y-auto no-scrollbar pb-6 lg:pb-0">
               {participants.length === 0 ? (
                 <div 
                   className={cn(
-                    "flex-1 border-2 border-dashed rounded-[2rem] flex flex-col items-center justify-center p-10 text-center transition-all duration-300",
+                    "flex-1 min-h-[300px] border-2 border-dashed rounded-[2rem] flex flex-col items-center justify-center p-8 lg:p-10 text-center transition-all duration-300",
                     dragActive ? "border-neon bg-neon/10" : "border-white/10 bg-white/5"
                   )}
                   onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
@@ -220,33 +222,33 @@ export default function App() {
                     if (file) handleFileUpload(file);
                   }}
                 >
-                  <div className="w-20 h-20 bg-neon rounded-full flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(193,255,0,0.3)]">
-                    <Upload className="w-10 h-10 text-black stroke-[3]" />
+                  <div className="w-16 lg:w-20 h-16 lg:h-20 bg-neon rounded-full flex items-center justify-center mb-6 lg:mb-8 shadow-[0_0_20px_rgba(193,255,0,0.3)]">
+                    <Upload className="w-8 lg:w-10 h-8 lg:h-10 text-black stroke-[3]" />
                   </div>
-                  <h3 className="text-2xl font-black uppercase italic mb-3 tracking-tight">Upload Race Manifest</h3>
-                  <p className="text-sm opacity-50 px-12 leading-relaxed">
+                  <h3 className="text-xl lg:text-2xl font-black uppercase italic mb-3 tracking-tight">Upload Race Manifest</h3>
+                  <p className="text-xs lg:text-sm opacity-50 px-4 lg:px-12 leading-relaxed">
                     Drop your CSV file containing runner details to initiate the bulk refund protocol.
                   </p>
-                  <label className="mt-10 px-10 py-4 bg-neon text-black font-black uppercase text-xs tracking-[0.2em] rounded-full hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-[0_0_20px_rgba(193,255,0,0.2)]">
+                  <label className="mt-8 lg:mt-10 px-8 lg:px-10 py-3 lg:py-4 bg-neon text-black font-black uppercase text-[10px] lg:text-xs tracking-[0.2em] rounded-full hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-[0_0_20px_rgba(193,255,0,0.2)]">
                     Browse Files
                     <input type="file" hidden accept=".csv" onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0])} />
                   </label>
                 </div>
               ) : (
-                <div className="flex flex-col gap-6">
-                  <div className="bg-card-bg border border-white/10 p-8 rounded-[2rem] flex flex-col gap-6">
+                <div className="flex flex-col gap-4 lg:gap-6">
+                  <div className="bg-card-bg border border-white/10 p-6 lg:p-8 rounded-[2rem] flex flex-col gap-6">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-neon shadow-[0_0_8px_#C1FF00]" />
-                        <h3 className="text-xs uppercase font-black tracking-widest">Protocol Status</h3>
+                        <h3 className="text-[10px] lg:text-xs uppercase font-black tracking-widest">Protocol Status</h3>
                       </div>
                       <span className="text-[10px] font-mono opacity-50">SYNCED_TO_GATEWAY</span>
                     </div>
 
                     <div className="space-y-3">
                        <div className="flex justify-between items-end">
-                         <span className="text-xs uppercase font-bold opacity-40 tracking-wider">Queue Progress</span>
-                         <span className="text-sm font-black text-neon italic">
+                         <span className="text-[10px] lg:text-xs uppercase font-bold opacity-40 tracking-wider">Queue Progress</span>
+                         <span className="text-xs lg:text-sm font-black text-neon italic">
                            {summary.refundedCount + summary.failedCount} / {summary.totalParticipants} ATTACHED
                          </span>
                        </div>
@@ -262,7 +264,7 @@ export default function App() {
                       <button 
                         onClick={processRefunds}
                         disabled={isProcessing || summary.totalParticipants === 0}
-                        className="flex-1 py-4 bg-neon text-black font-black uppercase text-xs tracking-[0.2em] rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-30 disabled:scale-100 flex items-center justify-center gap-2"
+                        className="flex-1 py-3 lg:py-4 bg-neon text-black font-black uppercase text-[10px] lg:text-xs tracking-[0.2em] rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-30 disabled:scale-100 flex items-center justify-center gap-2"
                       >
                         {isProcessing ? <RotateCcw className="w-4 h-4 animate-spin stroke-[3]" /> : <Play className="w-4 h-4 stroke-[3]" />}
                         {isProcessing ? "PROCESSING..." : "INITIATE TRANSFER"}
@@ -270,22 +272,22 @@ export default function App() {
                       <button 
                         onClick={clearRace}
                         disabled={isProcessing}
-                        className="p-4 bg-white/5 text-white/50 border border-white/10 rounded-xl hover:bg-rose-500/20 hover:text-rose-400 hover:border-rose-500/30 transition-all disabled:opacity-20"
+                        className="p-3 lg:p-4 bg-white/5 text-white/50 border border-white/10 rounded-xl hover:bg-rose-500/20 hover:text-rose-400 hover:border-rose-500/30 transition-all disabled:opacity-20"
                       >
-                         <Trash2 className="w-5 h-5" />
+                         <Trash2 className="w-4 lg:w-5 h-4 lg:h-5" />
                       </button>
                     </div>
                   </div>
                   
                   {/* Additional info badge */}
-                  <div className="flex gap-8 p-6 bg-white/5 border border-white/10 rounded-2xl">
+                  <div className="flex gap-6 lg:gap-8 p-5 lg:p-6 bg-white/5 border border-white/10 rounded-2xl">
                      <div>
-                       <div className="text-[10px] uppercase opacity-30 font-bold mb-1 tracking-widest">Gateway</div>
-                       <div className="font-bold text-xs italic underline decoration-neon underline-offset-4 decoration-2">RUN_FINISH_PRO</div>
+                       <div className="text-[8px] lg:text-[10px] uppercase opacity-30 font-bold mb-1 tracking-widest">Gateway</div>
+                       <div className="font-bold text-[10px] lg:text-xs italic underline decoration-neon underline-offset-4 decoration-2">RUN_FINISH_PRO</div>
                      </div>
                      <div>
-                       <div className="text-[10px] uppercase opacity-30 font-bold mb-1 tracking-widest">Success</div>
-                       <div className="font-bold text-xs italic">98.4% RATE</div>
+                       <div className="text-[8px] lg:text-[10px] uppercase opacity-30 font-bold mb-1 tracking-widest">Success</div>
+                       <div className="font-bold text-[10px] lg:text-xs italic">98.4% RATE</div>
                      </div>
                   </div>
                 </div>
@@ -293,16 +295,16 @@ export default function App() {
             </div>
 
             {/* Right Column: List */}
-            <div className="flex flex-col overflow-hidden">
+            <div className="flex flex-col overflow-hidden h-[400px] lg:h-auto pb-6 lg:pb-0">
                <div className="flex items-center gap-2 mb-4 pl-2">
                  <div className="w-2 h-2 rounded-full bg-neon shadow-[0_0_8px_#C1FF00]" />
-                 <h3 className="text-xs uppercase font-black tracking-widest">Active Interceptions</h3>
+                 <h3 className="text-[10px] lg:text-xs uppercase font-black tracking-widest">Active Interceptions</h3>
                </div>
                
-               <div className="flex-1 bg-black/40 border border-white/10 rounded-[2rem] overflow-hidden flex flex-col">
+               <div className="flex-1 bg-black/40 border border-white/10 rounded-[2rem] overflow-hidden flex flex-col min-h-0">
                   {participants.length > 0 ? (
                     <>
-                      <div className="grid grid-cols-4 p-5 bg-white/5 text-[10px] uppercase font-black tracking-widest opacity-40 border-b border-white/5">
+                      <div className="grid grid-cols-4 p-4 lg:p-5 bg-white/5 text-[8px] lg:text-[10px] uppercase font-black tracking-widest opacity-40 border-b border-white/5 sticky top-0 z-10 backdrop-blur-md">
                         <span>Bib / Runner</span>
                         <span>Contact</span>
                         <span>Amount</span>
@@ -317,24 +319,24 @@ export default function App() {
                       </div>
                     </>
                   ) : (
-                    <div className="flex-1 flex flex-col items-center justify-center opacity-10">
-                      <Users className="w-16 h-16 mb-4" />
-                      <span className="text-xs uppercase font-black italic">Manifest Empty</span>
+                    <div className="flex-1 flex flex-col items-center justify-center opacity-10 p-12">
+                      <Users className="w-12 lg:w-16 h-12 lg:h-16 mb-4" />
+                      <span className="text-[10px] lg:text-xs uppercase font-black italic">Manifest Empty</span>
                     </div>
                   )}
                </div>
             </div>
           </div>
 
-          <div className="mt-10 h-10 flex items-center justify-between border-t border-white/10 pt-6">
-            <div className="flex gap-8">
-               <span className="text-[10px] font-bold text-neon italic">SYSTEM_RUNNING_NORMAL</span>
-               <span className="text-[10px] font-bold opacity-30 italic">LATENCY: 42MS</span>
+          <div className="mt-8 lg:mt-10 h-10 flex items-center justify-between border-t border-white/10 pt-6">
+            <div className="flex gap-4 lg:gap-8 overflow-hidden">
+               <span className="text-[8px] lg:text-[10px] font-bold text-neon italic whitespace-nowrap uppercase">System_Running_Normal</span>
+               <span className="text-[8px] lg:text-[10px] font-bold opacity-30 italic hidden sm:inline">LATENCY: 42MS</span>
             </div>
-            <div className="flex gap-4">
-              <span className="text-lg font-black text-neon italic">01</span>
-              <span className="text-lg font-black opacity-10 italic">02</span>
-              <span className="text-lg font-black opacity-10 italic">03</span>
+            <div className="flex gap-3 lg:gap-4 shrink-0">
+              <span className="text-base lg:text-lg font-black text-neon italic">01</span>
+              <span className="text-base lg:text-lg font-black opacity-10 italic">02</span>
+              <span className="text-base lg:text-lg font-black opacity-10 italic">03</span>
             </div>
           </div>
         </div>
